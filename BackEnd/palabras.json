@@ -4,77 +4,87 @@
     "letra": "A",
     "tipo": "Empieza por",
     "pista": "Persona que recibe y atiende a los invitados en un acto",
-    "respuestaCorrecta": "Anfitrión"
+    "respuestaCorrecta": "Anfitrión",
+    "opciones": ["Anfitrión", "Autoridad", "Asistente", "Acreditador"]
   },
   {
     "id": 2,
     "letra": "B",
     "tipo": "Empieza por",
     "pista": "Símbolo oficial que se coloca en los actos según un orden establecido",
-    "respuestaCorrecta": "Bandera"
+    "respuestaCorrecta": "Bandera",
+    "opciones": ["Bandera", "Bastón de mando", "Banderín", "Besamanos"]
   },
   {
     "id": 3,
     "letra": "C",
     "tipo": "Empieza por",
     "pista": "Acto con el que se da por terminado un evento",
-    "respuestaCorrecta": "Clausura"
+    "respuestaCorrecta": "Clausura",
+    "opciones": ["Clausura", "Ceremonia", "Convocatoria", "Credencial"]
   },
   {
     "id": 4,
     "letra": "D",
     "tipo": "Empieza por",
     "pista": "Momento final del acto en el que el anfitrión se despide de los invitados",
-    "respuestaCorrecta": "Despedida"
+    "respuestaCorrecta": "Despedida",
+    "opciones": ["Despedida", "Discurso", "Distinción", "Delegación"]
   },
   {
     "id": 5,
     "letra": "E",
     "tipo": "Empieza por",
     "pista": "Plataforma elevada donde se sitúan la presidencia o los oradores",
-    "respuestaCorrecta": "Estrado"
+    "respuestaCorrecta": "Estrado",
+    "opciones": ["Estrado", "Escenario", "Etiqueta", "Emblema"]
   },
   {
     "id": 6,
     "letra": "F",
     "tipo": "Empieza por",
     "pista": "Evento en el que varias empresas exponen sus productos o servicios",
-    "respuestaCorrecta": "Feria"
+    "respuestaCorrecta": "Feria",
+    "opciones": ["Feria", "Foro", "Firma", "Función"]
   },
   {
     "id": 7,
     "letra": "G",
     "tipo": "Empieza por",
     "pista": "Servicio donde los invitados dejan abrigos y bolsos",
-    "respuestaCorrecta": "Guardarropa"
+    "respuestaCorrecta": "Guardarropa",
+    "opciones": ["Guardarropa", "Gala", "Guion", "Galardón"]
   },
   {
     "id": 8,
     "letra": "H",
     "tipo": "Empieza por",
     "pista": "Acto para reconocer los méritos de una persona",
-    "respuestaCorrecta": "Homenaje"
+    "respuestaCorrecta": "Homenaje",
+    "opciones": ["Homenaje", "Himno", "Honores", "Hospedaje"]
   },
   {
     "id": 9,
     "letra": "I",
     "tipo": "Empieza por",
     "pista": "Acto de apertura de un evento o de unas instalaciones",
-    "respuestaCorrecta": "Inauguración"
+    "respuestaCorrecta": "Inauguración",
+    "opciones": ["Inauguración", "Invitación", "Intervención", "Insignia"]
   },
   {
     "id": 15,
     "letra": "Ñ",
     "tipo": "Contiene",
     "pista": "Persona que asiste a un acto junto al invitado principal",
-    "respuestaCorrecta": "Acompañante"
+    "respuestaCorrecta": "Acompañante",
+    "opciones": ["Acompañante", "Señorío", "Anfitriona", "Compañía"]
   },
   {
     "id": 28,
     "letra": "C",
     "tipo": "Empieza por",
     "pista": "Reunión informal con bebidas y aperitivos que se toman de pie",
-    "respuestaCorrecta": "Cóctel"
+    "respuestaCorrecta": "Cóctel",
+    "opciones": ["Cóctel", "Catering", "Comitiva", "Congreso"]
   }
-  
 ]
