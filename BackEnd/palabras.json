@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "letra": "A",
+    "tipo": "Empieza por",
+    "pista": "Persona que recibe y atiende a los invitados en un acto",
+    "respuestaCorrecta": "Anfitrión"
+  },
+  {
+    "id": 2,
+    "letra": "B",
+    "tipo": "Empieza por",
+    "pista": "Símbolo oficial que se coloca en los actos según un orden establecido",
+    "respuestaCorrecta": "Bandera"
+  },
+  {
+    "id": 3,
+    "letra": "C",
+    "tipo": "Empieza por",
+    "pista": "Acto con el que se da por terminado un evento",
+    "respuestaCorrecta": "Clausura"
+  },
+  {
+    "id": 4,
+    "letra": "D",
+    "tipo": "Empieza por",
+    "pista": "Momento final del acto en el que el anfitrión se despide de los invitados",
+    "respuestaCorrecta": "Despedida"
+  },
+  {
+    "id": 5,
+    "letra": "E",
+    "tipo": "Empieza por",
+    "pista": "Plataforma elevada donde se sitúan la presidencia o los oradores",
+    "respuestaCorrecta": "Estrado"
+  },
+  {
+    "id": 6,
+    "letra": "F",
+    "tipo": "Empieza por",
+    "pista": "Evento en el que varias empresas exponen sus productos o servicios",
+    "respuestaCorrecta": "Feria"
+  },
+  {
+    "id": 7,
+    "letra": "G",
+    "tipo": "Empieza por",
+    "pista": "Servicio donde los invitados dejan abrigos y bolsos",
+    "respuestaCorrecta": "Guardarropa"
+  },
+  {
+    "id": 8,
+    "letra": "H",
+    "tipo": "Empieza por",
+    "pista": "Acto para reconocer los méritos de una persona",
+    "respuestaCorrecta": "Homenaje"
+  },
+  {
+    "id": 9,
+    "letra": "I",
+    "tipo": "Empieza por",
+    "pista": "Acto de apertura de un evento o de unas instalaciones",
+    "respuestaCorrecta": "Inauguración"
+  },
+  {
+    "id": 15,
+    "letra": "Ñ",
+    "tipo": "Contiene",
+    "pista": "Persona que asiste a un acto junto al invitado principal",
+    "respuestaCorrecta": "Acompañante"
+  },
+  {
+    "id": 28,
+    "letra": "C",
+    "tipo": "Empieza por",
+    "pista": "Reunión informal con bebidas y aperitivos que se toman de pie",
+    "respuestaCorrecta": "Cóctel"
+  }
+]
