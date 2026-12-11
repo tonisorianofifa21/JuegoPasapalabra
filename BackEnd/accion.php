@@ -199,7 +199,6 @@ if ($tiempoRestante <= 0) {
 
 responderJson(200, [
     'ok' => true,
-    'paso' => 3,
     'accionRecibida' => $accion,
     'tiempoRestante' => $tiempoRestante,
     'indiceActual' => (int) $partida['indiceActual'],
