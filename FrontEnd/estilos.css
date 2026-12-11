@@ -19,30 +19,26 @@ body {
 
 main {
   width: 100%;
-  max-width: 450px; 
+  max-width: 450px;
   text-align: center;
 }
 
 h1 {
   font-family: 'Mountains of Christmas', cursive, sans-serif;
   font-size: 2.5rem;
-  margin-bottom: 5px;
+  margin-bottom: 15px;
   color: #000000;
 }
 
-.subtitulo {
-  font-size: 1rem;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 20px;
+.oculto {
+  display: none;
 }
 
 /* =========================================
-   2. TARJETA MORADA PRINCIPAL 
+   2. TARJETA MORADA PRINCIPAL
    ========================================= */
 .tarjeta {
-  background-color: #6b6682; 
+  background-color: #6b6682;
   color: #ffffff;
   border-radius: 15px;
   padding: 25px 20px;
@@ -59,7 +55,7 @@ h1 {
    3. PANTALLA DE INICIO (Reglas)
    ========================================= */
 .reglas {
-  list-style: none; 
+  list-style: none;
   text-align: left;
   margin-bottom: 25px;
 }
@@ -71,82 +67,158 @@ h1 {
 }
 
 /* =========================================
-   4. BOTONES PRINCIPALES (Jugar, Pasapalabra, Jugar otra vez)
+   4. BOTONES PRINCIPALES
    ========================================= */
-.btn-naranja {
-  background-color: #e68245;
-  color: #ffffff;
+.boton {
   border: none;
   border-radius: 10px;
   padding: 12px 20px;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: bold;
-  width: 100%;
   cursor: pointer;
   transition: background-color 0.2s;
 }
 
-.btn-naranja:hover {
+.boton-grande {
+  background-color: #e68245;
+  color: #ffffff;
+  font-size: 1.2rem;
+  width: 100%;
+}
+
+.boton-grande:hover {
   background-color: #d16e32;
 }
 
+.boton-pasa {
+  background-color: #3a2d82;
+  color: #ffffff;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.boton-pasa:hover {
+  background-color: #2b2063;
+}
+
 /* =========================================
-   5. PANTALLA DE JUEGO (Rosco y Opciones)
+   5. PANTALLA DE JUEGO (Rosco y Pregunta)
    ========================================= */
 .rosco {
   position: relative;
-  width: 260px;
-  height: 260px;
+  width: 280px;
+  height: 280px;
   margin: 0 auto 20px auto;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.tiempo-centro {
+.centro-rosco {
   background-color: #36288a;
   color: #ffffff;
-  width: 130px;
-  height: 130px;
+  width: 124px;
+  height: 124px;
   border-radius: 50%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  z-index: 2;
 }
 
-.tiempo-centro span {
+.etiqueta-tiempo {
   color: #ffcc00;
   font-size: 0.85rem;
   font-weight: bold;
 }
 
-.tiempo-centro p {
-  font-size: 2rem;
+#tiempo {
+  font-size: 1.9rem;
   font-weight: bold;
 }
 
 .letra {
-  width: 36px;
-  height: 36px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+  margin-left: -17px;
   border-radius: 50%;
-  background-color: #007bff; 
+  background-color: #007bff;
   color: #ffffff;
+  font-size: 0.95rem;
   font-weight: bold;
   display: flex;
   justify-content: center;
   align-items: center;
+  transition: transform 0.2s, background-color 0.2s;
 }
 
-.acierto { background-color: #4cd946; }
-.fallo { background-color: #cc2929; }
-.actual { background-color: #ffa500; }
+.letra.pasada {
+  background-color: #5bc0de;
+  color: #111111;
+}
+
+.letra.acierto {
+  background-color: #2ea44f;
+  color: #ffffff;
+}
+
+.letra.fallo {
+  background-color: #cc2929;
+  color: #ffffff;
+}
+
+.letra.actual {
+  background-color: #ffa500;
+  color: #111111;
+  box-shadow: 0 0 0 3px #ffffff;
+  z-index: 3;
+}
+
+.panel-pregunta {
+  text-align: left;
+}
+
+.tipo-letra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.letra-grande {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #36288a;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+#tipo-actual {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.pista {
+  font-size: 1rem;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
 
 .opciones {
   display: grid;
-  grid-template-columns: 1fr 1fr; 
+  grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin: 20px 0;
+  margin: 15px 0 20px 0;
 }
 
 .btn-opcion {
@@ -160,52 +232,91 @@ h1 {
   cursor: pointer;
 }
 
-.btn-opcion:hover {
+.btn-opcion:hover:not(:disabled) {
   background-color: #2b2063;
 }
 
-/* =========================================
-   6. PANTALLA FINAL 
-   ========================================= */
-.resultados {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 25px 0;
-}
-
-.caja-resultado {
-  flex: 1; 
-  padding: 15px 5px;
-  border-radius: 10px;
+.btn-opcion.correcta {
+  background-color: #2ea44f;
   color: #ffffff;
 }
 
-.caja-resultado .numero {
-  font-size: 2rem;
-  font-weight: bold;
-  display: block;
+.btn-opcion.incorrecta {
+  background-color: #cc2929;
+  color: #ffffff;
 }
 
-.caja-resultado .texto {
-  font-size: 0.8rem;
+.marcador {
+  text-align: center;
   font-weight: bold;
+  font-size: 1rem;
 }
 
 /* =========================================
-   7. RESPONSIVE 
+   6. PANTALLA FINAL
+   ========================================= */
+.mensaje-final {
+  margin-bottom: 20px;
+  font-size: 1rem;
+}
+
+.resumen {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 20px 0 25px 0;
+}
+
+.dato {
+  flex: 1;
+  padding: 15px 8px;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.dato strong {
+  display: block;
+  font-size: 1.9rem;
+  margin-bottom: 4px;
+}
+
+.dato.verde {
+  background-color: #2ea44f;
+}
+
+.dato.rojo {
+  background-color: #cc2929;
+}
+
+.dato.naranja {
+  background-color: #e68245;
+}
+
+/* =========================================
+   7. RESPONSIVE
    ========================================= */
 @media (max-width: 400px) {
   h1 {
     font-size: 2rem;
   }
 
+  .rosco {
+    width: 240px;
+    height: 240px;
+  }
+
+  .centro-rosco {
+    width: 104px;
+    height: 104px;
+  }
+
   .opciones {
     grid-template-columns: 1fr;
   }
 
-  .resultados {
+  .resumen {
     flex-direction: column;
   }
-
 }
