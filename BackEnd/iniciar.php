@@ -30,9 +30,57 @@ if (!is_array($bancoPalabras) || count($bancoPalabras) < 10) {
     exit;
 }
 
-// Respuesta temporal de comprobación para este primer commit
+// Mezclamos el banco de palabras y seleccionamos hasta 10 con letras distintas
+$candidatas = $bancoPalabras;
+shuffle($candidatas);
+
+$letrasUsadas = [];
+$rosco = [];
+
+foreach ($candidatas as $item) {
+    if (!is_array($item)) {
+        continue;
+    }
+
+    $letra = mb_strtoupper(trim((string) ($item['letra'] ?? '')), 'UTF-8');
+    if ($letra === '' || isset($letrasUsadas[$letra])) {
+        continue;
+    }
+
+    $opciones = isset($item['opciones']) && is_array($item['opciones'])
+        ? array_values($item['opciones'])
+        : [];
+    shuffle($opciones);
+
+    $letrasUsadas[$letra] = true;
+    $rosco[] = [
+        'id' => $item['id'] ?? null,
+        'letra' => $letra,
+        'tipo' => (string) ($item['tipo'] ?? ''),
+        'pista' => (string) ($item['pista'] ?? ''),
+        'respuestaCorrecta' => (string) ($item['respuestaCorrecta'] ?? ''),
+        'opciones' => $opciones,
+        'estado' => 'pendiente',
+        'respuestaUsuario' => null
+    ];
+
+    if (count($rosco) === 10) {
+        break;
+    }
+}
+
+if (count($rosco) < 10) {
+    http_response_code(500);
+    echo json_encode([
+        'ok' => false,
+        'error' => 'No hay suficientes palabras con letras distintas para formar un rosco de 10 letras'
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+// Respuesta temporal de comprobación para el Paso 2
 echo json_encode([
     'ok' => true,
-    'mensaje' => 'Banco de palabras cargado correctamente',
-    'totalPalabras' => count($bancoPalabras)
+    'totalRosco' => count($rosco),
+    'rosco' => $rosco
 ], JSON_UNESCAPED_UNICODE);
