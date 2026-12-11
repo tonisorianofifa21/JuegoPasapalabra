@@ -15,3 +15,13 @@ El jugador tiene 3 minutos para completar un rosco de 10 letras. En cada letra a
 3. Si no la sabes, pulsa "Pasapalabra" y pasarás a la siguiente letra.
 4. La partida termina cuando respondes todas las letras o se acaba el tiempo.
 5. Pulsa "Jugar otra vez" para jugar con un rosco nuevo.
+
+## Características
+
+- Rosco de 10 letras elegidas al azar, distintas en cada partida.
+- Banco de 30 preguntas sobre protocolo y eventos.
+- Cuenta atrás de 3 minutos, que se pone en rojo en los últimos 30 segundos.
+- Respuestas de opción múltiple (4 opciones, mezcladas cada vez).
+- Marcador de aciertos y fallos en tiempo real.
+- Pantalla final con mensaje según el resultado.
+- Diseño con temática navideña.
