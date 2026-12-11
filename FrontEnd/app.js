@@ -1,4 +1,5 @@
 const API_BASE = '../BackEnd';
+const TIEMPO_FEEDBACK_MS = 900;
 
 const estadoJuego = {
   rosco: [],
@@ -6,7 +7,9 @@ const estadoJuego = {
   tiempoRestante: 180,
   aciertos: 0,
   fallos: 0,
+  sinResponder: 0,
   finalizada: false,
+  motivoFin: null,
   bloqueado: false,
   temporizadorId: null
 };
@@ -29,6 +32,12 @@ const opcionesEl = document.getElementById('opciones');
 const aciertosEl = document.getElementById('aciertos');
 const fallosEl = document.getElementById('fallos');
 
+const tituloFinalEl = document.getElementById('titulo-final');
+const mensajeFinalEl = document.getElementById('mensaje-final');
+const resAciertosEl = document.getElementById('res-aciertos');
+const resFallosEl = document.getElementById('res-fallos');
+const resSinEl = document.getElementById('res-sin');
+
 function mostrarPantalla(pantallaActiva) {
   pantallaInicio.classList.add('oculto');
   pantallaJuego.classList.add('oculto');
@@ -37,15 +46,45 @@ function mostrarPantalla(pantallaActiva) {
 }
 
 function formatearTiempo(segundos) {
-  const mins = Math.floor(segundos / 60);
-  const segs = segundos % 60;
+  const seguro = Math.max(0, Number(segundos) || 0);
+  const mins = Math.floor(seguro / 60);
+  const segs = seguro % 60;
   return `${mins}:${String(segs).padStart(2, '0')}`;
+}
+
+function detenerTemporizador() {
+  if (estadoJuego.temporizadorId !== null) {
+    clearInterval(estadoJuego.temporizadorId);
+    estadoJuego.temporizadorId = null;
+  }
+}
+
+function iniciarTemporizador() {
+  detenerTemporizador();
+  textoTiempo.textContent = formatearTiempo(estadoJuego.tiempoRestante);
+
+  estadoJuego.temporizadorId = setInterval(async () => {
+    if (estadoJuego.finalizada) {
+      detenerTemporizador();
+      return;
+    }
+
+    estadoJuego.tiempoRestante = Math.max(0, estadoJuego.tiempoRestante - 1);
+    textoTiempo.textContent = formatearTiempo(estadoJuego.tiempoRestante);
+
+    if (estadoJuego.tiempoRestante <= 0) {
+      detenerTemporizador();
+      await enviarAccion('pasar', null, true);
+    }
+  }, 1000);
 }
 
 function renderizarRosco() {
   contenedorRosco.querySelectorAll('.letra').forEach((nodo) => nodo.remove());
 
   const total = estadoJuego.rosco.length;
+  if (total === 0) return;
+
   const radio = contenedorRosco.offsetWidth * 0.39;
 
   estadoJuego.rosco.forEach((casilla, indice) => {
@@ -61,12 +100,17 @@ function renderizarRosco() {
       circulo.classList.add('actual');
     }
 
-    // Empezamos arriba (-90 grados) y repartimos en sentido horario
     const angulo = -90 + (360 / total) * indice;
     circulo.style.transform = `rotate(${angulo}deg) translate(${radio}px) rotate(${-angulo}deg)`;
 
     contenedorRosco.appendChild(circulo);
   });
+}
+
+function actualizarMarcadores() {
+  aciertosEl.textContent = estadoJuego.aciertos;
+  fallosEl.textContent = estadoJuego.fallos;
+  textoTiempo.textContent = formatearTiempo(estadoJuego.tiempoRestante);
 }
 
 function renderizarPreguntaActual() {
@@ -83,17 +127,136 @@ function renderizarPreguntaActual() {
     boton.type = 'button';
     boton.className = 'btn-opcion';
     boton.textContent = opcion;
+    boton.disabled = estadoJuego.bloqueado || estadoJuego.finalizada;
+    boton.addEventListener('click', () => {
+      enviarAccion('responder', opcion);
+    });
     opcionesEl.appendChild(boton);
   });
 
-  aciertosEl.textContent = estadoJuego.aciertos;
-  fallosEl.textContent = estadoJuego.fallos;
-  textoTiempo.textContent = formatearTiempo(estadoJuego.tiempoRestante);
+  btnPasapalabra.disabled = estadoJuego.bloqueado || estadoJuego.finalizada;
+  actualizarMarcadores();
+}
+
+function aplicarFeedbackRespuesta(ultimoResultado) {
+  if (!ultimoResultado) return;
+
+  const botones = opcionesEl.querySelectorAll('.btn-opcion');
+  botones.forEach((boton) => {
+    boton.disabled = true;
+    if (boton.textContent === ultimoResultado.respuestaCorrecta) {
+      boton.classList.add('correcta');
+    } else if (!ultimoResultado.esCorrecta && boton.textContent === ultimoResultado.respuestaUsuario) {
+      boton.classList.add('incorrecta');
+    }
+  });
+}
+
+function mostrarPantallaFinal() {
+  detenerTemporizador();
+  renderizarRosco();
+  actualizarMarcadores();
+
+  resAciertosEl.textContent = estadoJuego.aciertos;
+  resFallosEl.textContent = estadoJuego.fallos;
+  resSinEl.textContent = estadoJuego.sinResponder;
+
+  if (estadoJuego.motivoFin === 'tiempo') {
+    tituloFinalEl.textContent = '¡Se acabó el tiempo!';
+    mensajeFinalEl.textContent = 'Has agotado los 3 minutos del rosco navideño.';
+  } else {
+    tituloFinalEl.textContent = '¡Rosco completado!';
+    mensajeFinalEl.textContent = 'Has recorrido todas las letras de la partida.';
+  }
+
+  mostrarPantalla(pantallaFinal);
+}
+
+function sincronizarEstado(datos) {
+  if (Array.isArray(datos.rosco)) {
+    estadoJuego.rosco = datos.rosco;
+  }
+  if (typeof datos.indiceActual === 'number') {
+    estadoJuego.indiceActual = datos.indiceActual;
+  }
+  if (typeof datos.tiempoRestante === 'number') {
+    estadoJuego.tiempoRestante = datos.tiempoRestante;
+  }
+  if (typeof datos.aciertos === 'number') {
+    estadoJuego.aciertos = datos.aciertos;
+  }
+  if (typeof datos.fallos === 'number') {
+    estadoJuego.fallos = datos.fallos;
+  }
+  if (typeof datos.sinResponder === 'number') {
+    estadoJuego.sinResponder = datos.sinResponder;
+  }
+  estadoJuego.finalizada = Boolean(datos.finalizada);
+  estadoJuego.motivoFin = datos.motivoFin || null;
+}
+
+function esperar(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function enviarAccion(accion, respuesta = null, silenciosoSiTiempo = false) {
+  if (estadoJuego.bloqueado || estadoJuego.finalizada) return;
+  estadoJuego.bloqueado = true;
+  btnPasapalabra.disabled = true;
+  opcionesEl.querySelectorAll('.btn-opcion').forEach((b) => {
+    b.disabled = true;
+  });
+
+  try {
+    const payload = respuesta !== null ? { accion, respuesta } : { accion };
+    const peticion = await fetch(`${API_BASE}/accion.php`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify(payload)
+    });
+    const datos = await peticion.json();
+
+    if (!peticion.ok || !datos.ok) {
+      if (!silenciosoSiTiempo) {
+        alert(datos.error || 'No se pudo procesar la jugada.');
+      }
+      return;
+    }
+
+    const huboRespuesta = accion === 'responder' && datos.ultimoResultado;
+    if (huboRespuesta) {
+      aplicarFeedbackRespuesta(datos.ultimoResultado);
+      await esperar(TIEMPO_FEEDBACK_MS);
+    }
+
+    sincronizarEstado(datos);
+    renderizarRosco();
+
+    if (estadoJuego.finalizada) {
+      mostrarPantallaFinal();
+    } else {
+      renderizarPreguntaActual();
+    }
+  } catch (error) {
+    if (!silenciosoSiTiempo) {
+      alert(`Error de conexión con el servidor: ${error.message}`);
+    }
+  } finally {
+    estadoJuego.bloqueado = false;
+    if (!estadoJuego.finalizada) {
+      btnPasapalabra.disabled = false;
+      opcionesEl.querySelectorAll('.btn-opcion').forEach((b) => {
+        b.disabled = false;
+      });
+    }
+  }
 }
 
 async function iniciarPartida() {
   if (estadoJuego.bloqueado) return;
   estadoJuego.bloqueado = true;
+  detenerTemporizador();
 
   try {
     const respuesta = await fetch(`${API_BASE}/iniciar.php`, {
@@ -112,13 +275,16 @@ async function iniciarPartida() {
     estadoJuego.tiempoRestante = datos.tiempoRestante;
     estadoJuego.aciertos = datos.aciertos;
     estadoJuego.fallos = datos.fallos;
+    estadoJuego.sinResponder = datos.rosco.length;
     estadoJuego.finalizada = false;
+    estadoJuego.motivoFin = null;
 
     mostrarPantalla(pantallaJuego);
     renderizarRosco();
     renderizarPreguntaActual();
+    iniciarTemporizador();
   } catch (error) {
-    alert('Error de conexión con el servidor al iniciar la partida.');
+    alert(`Error de conexión al iniciar la partida: ${error.message}`);
   } finally {
     estadoJuego.bloqueado = false;
   }
@@ -126,3 +292,4 @@ async function iniciarPartida() {
 
 btnEmpezar.addEventListener('click', iniciarPartida);
 btnRepetir.addEventListener('click', iniciarPartida);
+btnPasapalabra.addEventListener('click', () => enviarAccion('pasar'));
