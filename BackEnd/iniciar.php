@@ -36,4 +36,5 @@ echo json_encode([
     'totalPalabras' => count($bancoPalabras)
 ], JSON_UNESCAPED_UNICODE);
 
+echo "a";
 ?>
