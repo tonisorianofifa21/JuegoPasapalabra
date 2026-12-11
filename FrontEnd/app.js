@@ -46,7 +46,7 @@ function mostrarPantalla(pantallaActiva) {
 }
 
 function formatearTiempo(segundos) {
-  const seguro = Math.max(0, Number(segundos) || 0);
+  const seguro = Math.max(0, Math.floor(Number(segundos) || 0));
   const mins = Math.floor(seguro / 60);
   const segs = seguro % 60;
   return `${mins}:${String(segs).padStart(2, '0')}`;
@@ -57,6 +57,14 @@ function detenerTemporizador() {
     clearInterval(estadoJuego.temporizadorId);
     estadoJuego.temporizadorId = null;
   }
+}
+
+function establecerControlesHabilitados(habilitados) {
+  const activo = Boolean(habilitados) && !estadoJuego.finalizada && !estadoJuego.bloqueado;
+  btnPasapalabra.disabled = !activo;
+  opcionesEl.querySelectorAll('.btn-opcion').forEach((boton) => {
+    boton.disabled = !activo;
+  });
 }
 
 function iniciarTemporizador() {
@@ -92,7 +100,11 @@ function renderizarRosco() {
     circulo.className = 'letra';
     circulo.textContent = casilla.letra;
 
-    if (casilla.estado === 'acierto' || casilla.estado === 'fallo' || casilla.estado === 'pasada') {
+    if (
+      casilla.estado === 'acierto' ||
+      casilla.estado === 'fallo' ||
+      casilla.estado === 'pasada'
+    ) {
       circulo.classList.add(casilla.estado);
     }
 
@@ -127,15 +139,14 @@ function renderizarPreguntaActual() {
     boton.type = 'button';
     boton.className = 'btn-opcion';
     boton.textContent = opcion;
-    boton.disabled = estadoJuego.bloqueado || estadoJuego.finalizada;
     boton.addEventListener('click', () => {
       enviarAccion('responder', opcion);
     });
     opcionesEl.appendChild(boton);
   });
 
-  btnPasapalabra.disabled = estadoJuego.bloqueado || estadoJuego.finalizada;
   actualizarMarcadores();
+  establecerControlesHabilitados(true);
 }
 
 function aplicarFeedbackRespuesta(ultimoResultado) {
@@ -146,7 +157,10 @@ function aplicarFeedbackRespuesta(ultimoResultado) {
     boton.disabled = true;
     if (boton.textContent === ultimoResultado.respuestaCorrecta) {
       boton.classList.add('correcta');
-    } else if (!ultimoResultado.esCorrecta && boton.textContent === ultimoResultado.respuestaUsuario) {
+    } else if (
+      !ultimoResultado.esCorrecta &&
+      boton.textContent === ultimoResultado.respuestaUsuario
+    ) {
       boton.classList.add('incorrecta');
     }
   });
@@ -199,13 +213,10 @@ function esperar(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function enviarAccion(accion, respuesta = null, silenciosoSiTiempo = false) {
+async function enviarAccion(accion, respuesta = null, silenciosoSiError = false) {
   if (estadoJuego.bloqueado || estadoJuego.finalizada) return;
   estadoJuego.bloqueado = true;
-  btnPasapalabra.disabled = true;
-  opcionesEl.querySelectorAll('.btn-opcion').forEach((b) => {
-    b.disabled = true;
-  });
+  establecerControlesHabilitados(false);
 
   try {
     const payload = respuesta !== null ? { accion, respuesta } : { accion };
@@ -218,7 +229,7 @@ async function enviarAccion(accion, respuesta = null, silenciosoSiTiempo = false
     const datos = await peticion.json();
 
     if (!peticion.ok || !datos.ok) {
-      if (!silenciosoSiTiempo) {
+      if (!silenciosoSiError) {
         alert(datos.error || 'No se pudo procesar la jugada.');
       }
       return;
@@ -239,57 +250,5 @@ async function enviarAccion(accion, respuesta = null, silenciosoSiTiempo = false
       renderizarPreguntaActual();
     }
   } catch (error) {
-    if (!silenciosoSiTiempo) {
-      alert(`Error de conexión con el servidor: ${error.message}`);
-    }
-  } finally {
-    estadoJuego.bloqueado = false;
-    if (!estadoJuego.finalizada) {
-      btnPasapalabra.disabled = false;
-      opcionesEl.querySelectorAll('.btn-opcion').forEach((b) => {
-        b.disabled = false;
-      });
-    }
-  }
-}
-
-async function iniciarPartida() {
-  if (estadoJuego.bloqueado) return;
-  estadoJuego.bloqueado = true;
-  detenerTemporizador();
-
-  try {
-    const respuesta = await fetch(`${API_BASE}/iniciar.php`, {
-      method: 'POST',
-      credentials: 'same-origin'
-    });
-    const datos = await respuesta.json();
-
-    if (!respuesta.ok || !datos.ok) {
-      alert(datos.error || 'No se pudo iniciar la partida.');
-      return;
-    }
-
-    estadoJuego.rosco = datos.rosco;
-    estadoJuego.indiceActual = datos.indiceActual;
-    estadoJuego.tiempoRestante = datos.tiempoRestante;
-    estadoJuego.aciertos = datos.aciertos;
-    estadoJuego.fallos = datos.fallos;
-    estadoJuego.sinResponder = datos.rosco.length;
-    estadoJuego.finalizada = false;
-    estadoJuego.motivoFin = null;
-
-    mostrarPantalla(pantallaJuego);
-    renderizarRosco();
-    renderizarPreguntaActual();
-    iniciarTemporizador();
-  } catch (error) {
-    alert(`Error de conexión al iniciar la partida: ${error.message}`);
-  } finally {
-    estadoJuego.bloqueado = false;
-  }
-}
-
-btnEmpezar.addEventListener('click', iniciarPartida);
-btnRepetir.addEventListener('click', iniciarPartida);
-btnPasapalabra.addEventListener('click', () => enviarAccion('pasar'));
+    if (!silenciosoSiError) {
+      alert
