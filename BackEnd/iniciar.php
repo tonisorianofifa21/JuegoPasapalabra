@@ -78,9 +78,28 @@ if (count($rosco) < 10) {
     exit;
 }
 
-// Respuesta temporal de comprobación para el Paso 2
+$tiempoInicio = time();
+$duracionMaxima = 180;
+
+$_SESSION['partida'] = [
+    'tiempoInicio' => $tiempoInicio,
+    'duracionMaxima' => $duracionMaxima,
+    'indiceActual' => 0,
+    'aciertos' => 0,
+    'fallos' => 0,
+    'finalizada' => false,
+    'motivoFin' => null,
+    'rosco' => $rosco
+];
+
 echo json_encode([
     'ok' => true,
-    'totalRosco' => count($rosco),
+    'tiempoRestante' => $duracionMaxima,
+    'duracionMaxima' => $duracionMaxima,
+    'indiceActual' => 0,
+    'aciertos' => 0,
+    'fallos' => 0,
+    'finalizada' => false,
+    'motivoFin' => null,
     'rosco' => $rosco
 ], JSON_UNESCAPED_UNICODE);
