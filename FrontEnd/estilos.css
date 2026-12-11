@@ -1,0 +1,211 @@
+/* =========================================
+   1. ESTILOS GENERALES Y RESET BÁSICO
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #111111;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+main {
+  width: 100%;
+  max-width: 450px; 
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Mountains of Christmas', cursive, sans-serif;
+  font-size: 2.5rem;
+  margin-bottom: 5px;
+  color: #000000;
+}
+
+.subtitulo {
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   2. TARJETA MORADA PRINCIPAL 
+   ========================================= */
+.tarjeta {
+  background-color: #6b6682; 
+  color: #ffffff;
+  border-radius: 15px;
+  padding: 25px 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta h2 {
+  font-size: 1.6rem;
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   3. PANTALLA DE INICIO (Reglas)
+   ========================================= */
+.reglas {
+  list-style: none; 
+  text-align: left;
+  margin-bottom: 25px;
+}
+
+.reglas li {
+  margin-bottom: 15px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+/* =========================================
+   4. BOTONES PRINCIPALES (Jugar, Pasapalabra, Jugar otra vez)
+   ========================================= */
+.btn-naranja {
+  background-color: #e68245;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  width: 100%;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-naranja:hover {
+  background-color: #d16e32;
+}
+
+/* =========================================
+   5. PANTALLA DE JUEGO (Rosco y Opciones)
+   ========================================= */
+.rosco {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 0 auto 20px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tiempo-centro {
+  background-color: #36288a;
+  color: #ffffff;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.tiempo-centro span {
+  color: #ffcc00;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.tiempo-centro p {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.letra {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #007bff; 
+  color: #ffffff;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.acierto { background-color: #4cd946; }
+.fallo { background-color: #cc2929; }
+.actual { background-color: #ffa500; }
+
+.opciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr; 
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.btn-opcion {
+  background-color: #3a2d82;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-opcion:hover {
+  background-color: #2b2063;
+}
+
+/* =========================================
+   6. PANTALLA FINAL 
+   ========================================= */
+.resultados {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.caja-resultado {
+  flex: 1; 
+  padding: 15px 5px;
+  border-radius: 10px;
+  color: #ffffff;
+}
+
+.caja-resultado .numero {
+  font-size: 2rem;
+  font-weight: bold;
+  display: block;
+}
+
+.caja-resultado .texto {
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+/* =========================================
+   7. RESPONSIVE 
+   ========================================= */
+@media (max-width: 400px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .opciones {
+    grid-template-columns: 1fr;
+  }
+
+  .resultados {
+    flex-direction: column;
+  }
+
+}
