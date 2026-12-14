@@ -295,6 +295,7 @@ async function iniciarPartida() {
     alert(`Error de conexión al iniciar la partida: ${error.message}`);
   } finally {
     estadoJuego.bloqueado = false;
+    establecerControlesHabilitados(true);
   }
 }
 
