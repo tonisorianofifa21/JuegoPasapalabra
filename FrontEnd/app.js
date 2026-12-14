@@ -251,4 +251,70 @@ async function enviarAccion(accion, respuesta = null, silenciosoSiError = false)
     }
   } catch (error) {
     if (!silenciosoSiError) {
-      alert
+      alert(`Error de conexión con el servidor: ${error.message}`);
+    }
+  } finally {
+    estadoJuego.bloqueado = false;
+    if (!estadoJuego.finalizada) {
+      establecerControlesHabilitados(true);
+    }
+  }
+}
+
+async function iniciarPartida() {
+  if (estadoJuego.bloqueado) return;
+  estadoJuego.bloqueado = true;
+  detenerTemporizador();
+
+  try {
+    const respuesta = await fetch(`${API_BASE}/iniciar.php`, {
+      method: 'POST',
+      credentials: 'same-origin'
+    });
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok || !datos.ok) {
+      alert(datos.error || 'No se pudo iniciar la partida.');
+      return;
+    }
+
+    estadoJuego.rosco = datos.rosco;
+    estadoJuego.indiceActual = datos.indiceActual;
+    estadoJuego.tiempoRestante = datos.tiempoRestante;
+    estadoJuego.aciertos = datos.aciertos;
+    estadoJuego.fallos = datos.fallos;
+    estadoJuego.sinResponder = datos.rosco.length;
+    estadoJuego.finalizada = false;
+    estadoJuego.motivoFin = null;
+
+    mostrarPantalla(pantallaJuego);
+    renderizarRosco();
+    renderizarPreguntaActual();
+    iniciarTemporizador();
+  } catch (error) {
+    alert(`Error de conexión al iniciar la partida: ${error.message}`);
+  } finally {
+    estadoJuego.bloqueado = false;
+  }
+}
+
+btnEmpezar.addEventListener('click', iniciarPartida);
+btnRepetir.addEventListener('click', iniciarPartida);
+btnPasapalabra.addEventListener('click', () => enviarAccion('pasar'));
+
+window.addEventListener('resize', () => {
+  if (!pantallaJuego.classList.contains('oculto')) {
+    renderizarRosco();
+  }
+});
+
+document.addEventListener('visibilitychange', async () => {
+  if (
+    document.visibilityState === 'visible' &&
+    !pantallaJuego.classList.contains('oculto') &&
+    !estadoJuego.finalizada &&
+    !estadoJuego.bloqueado
+  ) {
+    await enviarAccion('pasar', null, true);
+  }
+});
