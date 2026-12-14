@@ -1,6 +1,3 @@
-/* =========================================
-   1. ESTILOS GENERALES Y RESET BÁSICO
-   ========================================= */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -8,177 +5,198 @@
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #ffffff;
-  color: #111111;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #f8fafc;
+  min-height: 100vh;
   display: flex;
   justify-content: center;
-  min-height: 100vh;
+  align-items: center;
   padding: 20px;
+  /* Degradado de noche invernal navideña */
+  background: radial-gradient(circle at top, #1b4332 0%, #0b192c 55%, #060d17 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Efecto de copos de nieve cayendo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(3px 3px at 15% 20%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+    radial-gradient(2px 2px at 45% 60%, rgba(255, 255, 255, 0.6) 50%, transparent 100%),
+    radial-gradient(4px 4px at 75% 30%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+    radial-gradient(2px 2px at 85% 80%, rgba(255, 255, 255, 0.5) 50%, transparent 100%),
+    radial-gradient(3px 3px at 28% 85%, rgba(255, 255, 255, 0.7) 50%, transparent 100%);
+  background-size: 350px 350px;
+  animation: nevar 14s linear infinite;
+}
+
+@keyframes nevar {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 120px 350px;
+  }
 }
 
 main {
   width: 100%;
-  max-width: 450px;
+  max-width: 640px;
+  position: relative;
+  z-index: 1;
   text-align: center;
 }
 
-h1 {
-  font-family: 'Mountains of Christmas', cursive, sans-serif;
-  font-size: 2.5rem;
-  margin-bottom: 15px;
-  color: #000000;
-}
-
+/* Clase esencial para alternar pantallas desde JS */
 .oculto {
-  display: none;
+  display: none !important;
 }
 
 /* =========================================
-   2. TARJETA MORADA PRINCIPAL
+   2. TÍTULO PRINCIPAL
+   ========================================= */
+h1 {
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: clamp(2.5rem, 6vw, 3.6rem);
+  color: #ffd166;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 209, 102, 0.45);
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   3. TARJETAS (INICIO, PREGUNTA Y FINAL)
    ========================================= */
 .tarjeta {
-  background-color: #6b6682;
-  color: #ffffff;
-  border-radius: 15px;
-  padding: 25px 20px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  background: rgba(15, 28, 46, 0.88);
+  backdrop-filter: blur(8px);
+  border: 2px solid rgba(255, 209, 102, 0.45);
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
 
 .tarjeta h2 {
-  font-size: 1.6rem;
-  font-weight: normal;
-  margin-bottom: 20px;
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: 2rem;
+  color: #ffd166;
+  margin-bottom: 18px;
 }
 
-/* =========================================
-   3. PANTALLA DE INICIO (Reglas)
-   ========================================= */
+/* Lista de reglas en pantalla de inicio */
 .reglas {
   list-style: none;
   text-align: left;
-  margin-bottom: 25px;
-}
-
-.reglas li {
-  margin-bottom: 15px;
-  font-size: 1rem;
+  max-width: 440px;
+  margin: 0 auto 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 1.05rem;
   line-height: 1.4;
 }
 
-/* =========================================
-   4. BOTONES PRINCIPALES
-   ========================================= */
-.boton {
-  border: none;
-  border-radius: 10px;
-  padding: 12px 20px;
-  font-size: 1.1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.2s;
+.reglas li::before {
+  content: "🎄 ";
+  margin-right: 6px;
 }
 
-.boton-grande {
-  background-color: #e68245;
-  color: #ffffff;
-  font-size: 1.2rem;
-  width: 100%;
-}
-
-.boton-grande:hover {
-  background-color: #d16e32;
-}
-
-.boton-pasa {
-  background-color: #3a2d82;
-  color: #ffffff;
-  width: 100%;
-  margin-bottom: 15px;
-}
-
-.boton-pasa:hover {
-  background-color: #2b2063;
+.reglas strong {
+  color: #ffd166;
 }
 
 /* =========================================
-   5. PANTALLA DE JUEGO (Rosco y Pregunta)
+   4. ROSCO DE LETRAS (BOLAS DE NAVIDAD)
    ========================================= */
 .rosco {
   position: relative;
-  width: 280px;
-  height: 280px;
-  margin: 0 auto 20px auto;
+  width: 310px;
+  height: 310px;
+  margin: 0 auto 26px;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
+/* Círculo central con el temporizador */
 .centro-rosco {
-  background-color: #36288a;
-  color: #ffffff;
-  width: 124px;
-  height: 124px;
+  width: 128px;
+  height: 128px;
   border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #9b1c24, #5c0b10);
+  border: 3px solid #ffd166;
+  box-shadow: 0 0 22px rgba(255, 209, 102, 0.35), inset 0 4px 10px rgba(0, 0, 0, 0.4);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  z-index: 2;
 }
 
 .etiqueta-tiempo {
-  color: #ffcc00;
-  font-size: 0.85rem;
-  font-weight: bold;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ffd166;
+  margin-bottom: 2px;
 }
 
 #tiempo {
-  font-size: 1.9rem;
-  font-weight: bold;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff;
 }
 
+/* Cada casilla del rosco generada por app.js */
 .letra {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 34px;
-  height: 34px;
-  margin-top: -17px;
-  margin-left: -17px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background-color: #007bff;
+  /* Color por defecto: pendiente (azul invernal con brillo de esfera) */
+  background: radial-gradient(circle at 32% 30%, #3b82f6, #1d4ed8);
+  border: 2px solid #e2e8f0;
   color: #ffffff;
-  font-size: 0.95rem;
-  font-weight: bold;
+  font-weight: 800;
+  font-size: 1.15rem;
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: transform 0.2s, background-color 0.2s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
 }
 
-.letra.pasada {
-  background-color: #5bc0de;
-  color: #111111;
-}
-
+/* Estados de las letras en el rosco */
 .letra.acierto {
-  background-color: #2ea44f;
-  color: #ffffff;
+  background: radial-gradient(circle at 32% 30%, #22c55e, #15803d);
+  border-color: #bbf7d0;
 }
 
 .letra.fallo {
-  background-color: #cc2929;
-  color: #ffffff;
+  background: radial-gradient(circle at 32% 30%, #ef4444, #b91c1c);
+  border-color: #fecaca;
 }
 
+.letra.pasada {
+  background: radial-gradient(circle at 32% 30%, #f59e0b, #b45309);
+  border-color: #fde68a;
+}
+
+/* Letra activa en este turno */
 .letra.actual {
-  background-color: #ffa500;
-  color: #111111;
-  box-shadow: 0 0 0 3px #ffffff;
-  z-index: 3;
+  border: 3px solid #ffd166;
+  box-shadow: 0 0 16px #ffd166, 0 0 26px rgba(255, 209, 102, 0.7);
+  z-index: 2;
 }
 
+/* =========================================
+   5. PANEL DE PREGUNTA Y OPCIONES
+   ========================================= */
 .panel-pregunta {
   text-align: left;
 }
@@ -186,94 +204,160 @@ h1 {
 .tipo-letra {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #ffd166;
 }
 
 .letra-grande {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #b91c1c;
+  border: 2px solid #ffd166;
+  color: #ffffff;
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background-color: #36288a;
-  color: #ffffff;
-  font-weight: bold;
-  font-size: 1.1rem;
-}
-
-#tipo-actual {
-  font-weight: bold;
-  font-size: 1rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  flex-shrink: 0;
 }
 
 .pista {
-  font-size: 1rem;
-  line-height: 1.4;
-  margin-bottom: 15px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #f1f5f9;
+  margin-bottom: 20px;
+  min-height: 3.2em;
 }
 
+/* Cuadrícula de 4 botones de respuesta */
 .opciones {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin: 15px 0 20px 0;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .btn-opcion {
-  background-color: #3a2d82;
+  background: rgba(30, 58, 95, 0.9);
   color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 10px;
-  font-size: 0.95rem;
-  font-weight: bold;
+  border: 1.5px solid rgba(255, 209, 102, 0.35);
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .btn-opcion:hover:not(:disabled) {
-  background-color: #2b2063;
+  background: #1e40af;
+  border-color: #ffd166;
+  transform: translateY(-2px);
 }
 
+.btn-opcion:disabled {
+  cursor: default;
+}
+
+/* Feedback visual al responder (usado por aplicarFeedbackRespuesta) */
 .btn-opcion.correcta {
-  background-color: #2ea44f;
-  color: #ffffff;
+  background: #15803d !important;
+  border-color: #86efac !important;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
 }
 
 .btn-opcion.incorrecta {
-  background-color: #cc2929;
+  background: #b91c1c !important;
+  border-color: #fca5a5 !important;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+}
+
+/* =========================================
+   6. BOTONES GENERALES Y MARCADOR
+   ========================================= */
+.boton {
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.boton-grande {
+  background: linear-gradient(135deg, #c1121f, #780000);
+  color: #ffd166;
+  border: 2px solid #ffd166;
+  padding: 14px 34px;
+  font-size: 1.2rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.boton-grande:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 18px rgba(255, 209, 102, 0.5);
+}
+
+.boton-pasa {
+  width: 100%;
+  padding: 13px;
+  font-size: 1.05rem;
+  background: linear-gradient(135deg, #d97706, #b45309);
   color: #ffffff;
+  border: 1.5px solid #fde68a;
+  margin-bottom: 16px;
+}
+
+.boton-pasa:hover:not(:disabled) {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.boton-pasa:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .marcador {
   text-align: center;
-  font-weight: bold;
+  font-weight: 700;
   font-size: 1rem;
+  color: #e2e8f0;
+}
+
+#aciertos {
+  color: #4ade80;
+}
+
+#fallos {
+  color: #f87171;
 }
 
 /* =========================================
-   6. PANTALLA FINAL
+   7. PANTALLA FINAL Y RESUMEN
    ========================================= */
 .mensaje-final {
-  margin-bottom: 20px;
-  font-size: 1rem;
+  font-size: 1.1rem;
+  color: #e2e8f0;
+  margin-bottom: 22px;
 }
 
 .resumen {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 20px 0 25px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 26px;
 }
 
 .dato {
-  flex: 1;
-  padding: 15px 8px;
-  border-radius: 10px;
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: bold;
+  padding: 16px 10px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
 }
 
 .dato strong {
@@ -283,33 +367,45 @@ h1 {
 }
 
 .dato.verde {
-  background-color: #2ea44f;
+  background: rgba(21, 128, 61, 0.35);
+  border-color: #4ade80;
+  color: #bbf7d0;
 }
 
 .dato.rojo {
-  background-color: #cc2929;
+  background: rgba(185, 28, 28, 0.35);
+  border-color: #f87171;
+  color: #fecaca;
 }
 
 .dato.naranja {
-  background-color: #e68245;
+  background: rgba(180, 83, 9, 0.35);
+  border-color: #fbbf24;
+  color: #fde68a;
 }
 
 /* =========================================
-   7. RESPONSIVE
+   8. ADAPTACIÓN A MÓVILES
    ========================================= */
-@media (max-width: 400px) {
-  h1 {
-    font-size: 2rem;
-  }
-
+@media (max-width: 500px) {
   .rosco {
-    width: 240px;
-    height: 240px;
+    width: 260px;
+    height: 260px;
   }
 
   .centro-rosco {
-    width: 104px;
-    height: 104px;
+    width: 105px;
+    height: 105px;
+  }
+
+  #tiempo {
+    font-size: 1.6rem;
+  }
+
+  .letra {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
   }
 
   .opciones {
@@ -317,6 +413,6 @@ h1 {
   }
 
   .resumen {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 }
