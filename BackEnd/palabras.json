@@ -86,5 +86,157 @@
     "pista": "Reunión informal con bebidas y aperitivos que se toman de pie",
     "respuestaCorrecta": "Cóctel",
     "opciones": ["Cóctel", "Catering", "Comitiva", "Congreso"]
+  },
+  {
+    "id": 10,
+    "letra": "J",
+    "tipo": "Empieza por",
+    "pista": "Persona responsable del protocolo de una institución",
+    "respuestaCorrecta": "Jefe de protocolo",
+    "opciones": ["Jefe de protocolo", "Jefe de ceremonias", "Jefe de organización", "Jefe de relaciones públicas"]
+  },
+  {
+    "id": 11,
+    "letra": "K",
+    "tipo": "Empieza por",
+    "pista": "Bolsa con material que se entrega a los asistentes al llegar",
+    "respuestaCorrecta": "Kit de bienvenida",
+    "opciones": ["Kit de bienvenida", "Kit institucional", "Kit corporativo", "Kit de acreditación"]
+  },
+  {
+    "id": 12,
+    "letra": "L",
+    "tipo": "Empieza por",
+    "pista": "Puesto principal, reservado a la persona más importante",
+    "respuestaCorrecta": "Lugar de honor",
+    "opciones": ["Lugar de honor", "Línea de presidencia", "Lista protocolaria", "Lugar preferente"]
+  },
+  {
+    "id": 13,
+    "letra": "M",
+    "tipo": "Empieza por",
+    "pista": "Persona que presenta y conduce el acto",
+    "respuestaCorrecta": "Maestro de ceremonias",
+    "opciones": ["Maestro de ceremonias", "Moderador", "Mantenedor del acto", "Director de protocolo"]
+  },
+  {
+    "id": 14,
+    "letra": "N",
+    "tipo": "Empieza por",
+    "pista": "Comunicado escrito que se envía a los medios de comunicación",
+    "respuestaCorrecta": "Nota de prensa",
+    "opciones": ["Nota de prensa", "Notificación oficial", "Nota informativa", "Normativa institucional"]
+  },
+  {
+    "id": 16,
+    "letra": "O",
+    "tipo": "Empieza por",
+    "pista": "Persona que pronuncia un discurso",
+    "respuestaCorrecta": "Orador",
+    "opciones": ["Orador", "Organizador", "Observador", "Oficiante"]
+  },
+  {
+    "id": 17,
+    "letra": "P",
+    "tipo": "Empieza por",
+    "pista": "Documento con el horario y las actividades de un evento",
+    "respuestaCorrecta": "Programa",
+    "opciones": ["Programa", "Protocolo", "Plan de organización", "Pliego de condiciones"]
+  },
+  {
+    "id": 18,
+    "letra": "Q",
+    "tipo": "Contiene",
+    "pista": "Comida de gala con muchos invitados",
+    "respuestaCorrecta": "Banquete",
+    "opciones": ["Banquete", "Cóctel", "Catering", "Recepción"]
+  },
+  {
+    "id": 19,
+    "letra": "R",
+    "tipo": "Empieza por",
+    "pista": "Acto en el que se recibe y se saluda a los invitados",
+    "respuestaCorrecta": "Recepción",
+    "opciones": ["Recepción", "Reunión institucional", "Registro de asistentes", "Rueda de prensa"]
+  },
+  {
+    "id": 20,
+    "letra": "S",
+    "tipo": "Empieza por",
+    "pista": "Lugar donde se celebra un evento",
+    "respuestaCorrecta": "Sede",
+    "opciones": ["Sede", "Salón de actos", "Sala de protocolo", "Secretaría técnica"]
+  },
+  {
+    "id": 21,
+    "letra": "T",
+    "tipo": "Empieza por",
+    "pista": "Orden en el que intervienen los oradores",
+    "respuestaCorrecta": "Turno de palabra",
+    "opciones": ["Turno de palabra", "Tiempo de intervención", "Tratamiento protocolario", "Transcurso del acto"]
+  },
+  {
+    "id": 22,
+    "letra": "U",
+    "tipo": "Contiene",
+    "pista": "Sala preparada para conferencias y actos",
+    "respuestaCorrecta": "Auditorio",
+    "opciones": ["Auditorio", "Salón de congresos", "Sala polivalente", "Anfiteatro"]
+  },
+  {
+    "id": 23,
+    "letra": "V",
+    "tipo": "Empieza por",
+    "pista": "Visita oficial de una autoridad a una empresa o centro",
+    "respuestaCorrecta": "Visita institucional",
+    "opciones": ["Visita institucional", "Visita protocolaria", "Visita diplomática", "Visita corporativa"]
+  },
+  {
+    "id": 24,
+    "letra": "W",
+    "tipo": "Contiene",
+    "pista": "Encuentro para hacer contactos profesionales",
+    "respuestaCorrecta": "Networking",
+    "opciones": ["Networking", "Workshop", "Team building", "Coworking"]
+  },
+  {
+    "id": 25,
+    "letra": "X",
+    "tipo": "Contiene",
+    "pista": "Evento en el que se muestran obras o productos al público",
+    "respuestaCorrecta": "Exposición",
+    "opciones": ["Exposición", "Presentación", "Demostración", "Convención"]
+  },
+  {
+    "id": 26,
+    "letra": "Y",
+    "tipo": "Contiene",
+    "pista": "Institución municipal que suele colaborar o presidir actos locales",
+    "respuestaCorrecta": "Ayuntamiento",
+    "opciones": ["Ayuntamiento", "Diputación", "Mancomunidad", "Delegación territorial"]
+  },
+  {
+    "id": 27,
+    "letra": "Z",
+    "tipo": "Empieza por",
+    "pista": "Espacio reservado para autoridades e invitados importantes",
+    "respuestaCorrecta": "Zona VIP",
+    "opciones": ["Zona VIP", "Zona de presidencia", "Zona institucional", "Zona de autoridades"]
+  },
+  {
+    "id": 29,
+    "letra": "P",
+    "tipo": "Empieza por",
+    "pista": "Persona o personas que ocupan el lugar principal y dirigen el acto",
+    "respuestaCorrecta": "Presidencia",
+    "opciones": ["Presidencia", "Precedencia", "Protocolo", "Representación institucional"]
+  },
+  {
+    "id": 30,
+    "letra": "M",
+    "tipo": "Empieza por",
+    "pista": "Persona que dirige un debate y da el turno de palabra",
+    "respuestaCorrecta": "Moderador",
+    "opciones": ["Moderador", "Maestro de ceremonias", "Mantenedor", "Mediador"]
   }
 ]
