@@ -77,8 +77,7 @@
     "tipo": "Contiene",
     "pista": "Persona que asiste a un acto junto al invitado principal",
     "respuestaCorrecta": "Acompañante",
-    "opciones": ["Acompañante", "Señorío", "Anfitriona", "Compañía"]
-  },
+    "opciones": ["Acompañante", "Señorío", "Compañía", "Año de celebración"]  },
   {
     "id": 28,
     "letra": "C",
@@ -213,8 +212,7 @@
     "tipo": "Contiene",
     "pista": "Institución municipal que suele colaborar o presidir actos locales",
     "respuestaCorrecta": "Ayuntamiento",
-    "opciones": ["Ayuntamiento", "Consejería", "Mayordomía", "Ayudantía"]
-  },
+    "opciones": ["Ayuntamiento", "Mayordomía", "Ayudantía", "Trayectoria"]  },
   {
     "id": 27,
     "letra": "Z",
