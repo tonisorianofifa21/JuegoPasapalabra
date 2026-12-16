@@ -93,7 +93,7 @@
     "tipo": "Empieza por",
     "pista": "Persona responsable del protocolo de una institución",
     "respuestaCorrecta": "Jefe de protocolo",
-    "opciones": ["Jefe de protocolo", "Jefe de ceremonias", "Jefe de organización", "Jefe de relaciones públicas"]
+    "opciones": ["Jefe de protocolo", "Jefe de ceremonias", "Junta directiva", "Jornada institucional"]
   },
   {
     "id": 11,
@@ -109,7 +109,7 @@
     "tipo": "Empieza por",
     "pista": "Puesto principal, reservado a la persona más importante",
     "respuestaCorrecta": "Lugar de honor",
-    "opciones": ["Lugar de honor", "Línea de presidencia", "Lista protocolaria", "Lugar preferente"]
+    "opciones": ["Lugar de honor", "Línea de presidencia", "Lista de invitados", "Lugar preferente"]
   },
   {
     "id": 13,
@@ -117,7 +117,7 @@
     "tipo": "Empieza por",
     "pista": "Persona que presenta y conduce el acto",
     "respuestaCorrecta": "Maestro de ceremonias",
-    "opciones": ["Maestro de ceremonias", "Moderador", "Mantenedor del acto", "Director de protocolo"]
+    "opciones": ["Maestro de ceremonias", "Moderador", "Mantenedor del acto", "Mediador"]
   },
   {
     "id": 14,
@@ -141,7 +141,7 @@
     "tipo": "Empieza por",
     "pista": "Documento con el horario y las actividades de un evento",
     "respuestaCorrecta": "Programa",
-    "opciones": ["Programa", "Protocolo", "Plan de organización", "Pliego de condiciones"]
+    "opciones": ["Programa", "Protocolo", "Planificación", "Presentación"]
   },
   {
     "id": 18,
@@ -149,7 +149,7 @@
     "tipo": "Contiene",
     "pista": "Comida de gala con muchos invitados",
     "respuestaCorrecta": "Banquete",
-    "opciones": ["Banquete", "Cóctel", "Catering", "Recepción"]
+    "opciones": ["Banquete", "Equipo de catering", "Servicio de banquetes", "Requisito gastronómico"]
   },
   {
     "id": 19,
@@ -181,7 +181,7 @@
     "tipo": "Contiene",
     "pista": "Sala preparada para conferencias y actos",
     "respuestaCorrecta": "Auditorio",
-    "opciones": ["Auditorio", "Salón de congresos", "Sala polivalente", "Anfiteatro"]
+    "opciones": ["Auditorio", "Aula magna", "Sala multiusos", "Centro cultural"]
   },
   {
     "id": 23,
@@ -197,7 +197,7 @@
     "tipo": "Contiene",
     "pista": "Encuentro para hacer contactos profesionales",
     "respuestaCorrecta": "Networking",
-    "opciones": ["Networking", "Workshop", "Team building", "Coworking"]
+    "opciones": ["Networking", "Workshop", "Webinario", "Coworking"]
   },
   {
     "id": 25,
@@ -205,7 +205,7 @@
     "tipo": "Contiene",
     "pista": "Evento en el que se muestran obras o productos al público",
     "respuestaCorrecta": "Exposición",
-    "opciones": ["Exposición", "Presentación", "Demostración", "Convención"]
+    "opciones": ["Exposición", "Exhibición", "Experiencia", "Expositor"]
   },
   {
     "id": 26,
@@ -213,7 +213,7 @@
     "tipo": "Contiene",
     "pista": "Institución municipal que suele colaborar o presidir actos locales",
     "respuestaCorrecta": "Ayuntamiento",
-    "opciones": ["Ayuntamiento", "Diputación", "Mancomunidad", "Delegación territorial"]
+    "opciones": ["Ayuntamiento", "Consejería", "Mayordomía", "Ayudantía"]
   },
   {
     "id": 27,
@@ -221,7 +221,7 @@
     "tipo": "Empieza por",
     "pista": "Espacio reservado para autoridades e invitados importantes",
     "respuestaCorrecta": "Zona VIP",
-    "opciones": ["Zona VIP", "Zona de presidencia", "Zona institucional", "Zona de autoridades"]
+    "opciones": ["Zona VIP", "Zona de autoridades", "Zona institucional", "Zona de presidencia"]
   },
   {
     "id": 29,
@@ -229,7 +229,7 @@
     "tipo": "Empieza por",
     "pista": "Persona o personas que ocupan el lugar principal y dirigen el acto",
     "respuestaCorrecta": "Presidencia",
-    "opciones": ["Presidencia", "Precedencia", "Protocolo", "Representación institucional"]
+    "opciones": ["Presidencia", "Precedencia", "Protocolo", "Planificación"]
   },
   {
     "id": 30,
