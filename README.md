@@ -25,3 +25,24 @@ El jugador tiene 3 minutos para completar un rosco de 10 letras. En cada letra a
 - Marcador de aciertos y fallos en tiempo real.
 - Pantalla final con mensaje según el resultado.
 - Diseño con temática navideña.
+
+## Tecnologías
+
+- HTML5
+- CSS3
+- JavaScript
+- JSON
+- PHP
+
+## Estructura del proyecto
+
+JUEGOPASAPALABRA/
+├── BackEnd/
+    ├── accion.php         Procesa cada jugada (responder o pasar) y actualiza la partida
+    ├── iniciar.php        Crea una partida nueva con 10 palabras al azar
+    └── palabras.json      Lista de palabras
+├── FrontEnd/
+    ├── app.js             Lógica del juego en el navegador y conexión con el BackEnd
+    ├── estilos.css        Estilos y colores
+    └── index.html         Estructura y textos de la página
+└── README.md              Archivo de presentación y descripción del proyecto
